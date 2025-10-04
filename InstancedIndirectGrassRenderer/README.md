@@ -42,6 +42,7 @@ Before launching, you need to enable Grass Render Feature in the **URP** setting
 
 - Go to the settings folder and select the current **URP** graphics settings, for example *Assets/Settings/URP-HighFidelity-Renderer.asset*.
 - Click the **Add Render Feature** button and add **Grass Bending RT Pre Pass**
+- For Unity6+ go to **URP Global Settings** and enable the **Compatible Mode**
 
 # What's new?
 
