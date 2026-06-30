@@ -163,7 +163,7 @@ ___
 ![Unity](https://img.shields.io/badge/Tested-Unity2022.3-000.svg) ![Unity](https://img.shields.io/badge/Tested-Unity6-000.svg)
 Compatible with the following versions of **Unity**:
 - **Unity 2022.3.7f1** or higher
-- **Unity 6000.0.22f1**
+- **Unity 6000.3.8f1** or higher
 
 Render-pipelines:
 - ![Unity](https://img.shields.io/badge/URP-000.svg)
@@ -225,3 +225,17 @@ If you find you are in accordance with these conditions, please get in touch on 
 ___
 
 - [UnityURP-MobileDrawMeshInstancedIndirectExample](https://github.com/ColinLeung-NiloCat/UnityURP-MobileDrawMeshInstancedIndirectExample/tree/master)
+
+# Updates
+
+**1.2**
+Added Shader Color Mask - now you can assign a color texture that will be reflected on the grass, for example a football field
+Code Refactor
+Updated to 6000.3 or higher
+
+**1.1**
+Optimization - fast culling x10
+Fixed Unity6+ RenderPath issues
+
+**1.0**
+First release
