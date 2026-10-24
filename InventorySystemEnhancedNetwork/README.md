@@ -161,7 +161,7 @@ The documentation inside the editor, in the base's Manual under the group *Netwo
 
 ___
 
-The package includes a demo scene for two players in one editor (`Demo/InventoryNetworkDemo.unity`) on Netcode for GameObjects and Unity's **Multiplayer Play Mode**: the main editor hosts, Player 2 joins by itself. Each player has a character and a stash of its own; a loot crate and the world are shared. The hall has a shared crate, a body to loot and items on the ground for both players to fight over, with signs that explain what to try.
+The package includes a [demo scene for two players in one editor] (https://drive.google.com/file/d/1Amtoe0v7mTTG11JjteR8-kkrT-u2vi_L/view?usp=sharing) on Netcode for GameObjects and Unity's **Multiplayer Play Mode**: the main editor hosts, Player 2 joins by itself. Each player has a character and a stash of its own; a loot crate and the world are shared. The hall has a shared crate, a body to loot and items on the ground for both players to fight over, with signs that explain what to try.
 
 Things to try — walk with `WASD` in each window (click into it first), `Tab` opens the inventory, hold `E` to open a crate:
 

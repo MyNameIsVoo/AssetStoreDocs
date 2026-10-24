@@ -145,7 +145,7 @@ The documentation inside the editor, in the base's Manual under the group *Craft
 
 ___
 
-The package includes a playable demo scene (`Demo/CraftingDemo.unity`) built like the base's demo: a hall of bays walked in order, each with a wall panel that says what to try. The supplies crate holds the inputs and tools of every recipe; then a personal workbench, a medstation, a workbench shared by everyone, and a salvage bench across from it that takes items apart and burns fuel canisters from the crate. Every station carries a sign. The whole demo lives in one folder and can be deleted without breaking the add-on.
+The package includes a playable [demo scene] (https://drive.google.com/file/d/1MxW9LCDTlTotFHjAL4UggbZ7ty26GL-L/view?usp=sharing) built like the base's demo: a hall of bays walked in order, each with a wall panel that says what to try. The supplies crate holds the inputs and tools of every recipe; then a personal workbench, a medstation, a workbench shared by everyone, and a salvage bench across from it that takes items apart and burns fuel canisters from the crate. Every station carries a sign. The whole demo lives in one folder and can be deleted without breaking the add-on.
 
 Walk to a station and hold `E` to open its panel; `Tab` opens the inventory.
 

@@ -156,7 +156,7 @@ Traders and currencies are edited as a form instead of raw JSON, with Trading's 
 
 ___
 
-The package includes a demo scene (`Demo/TradingDemo.unity`) with the base's first/third-person player and a hall walked in order, with a wall panel at each stop that says what to try. `Tab` opens the inventory, `E` interacts.
+The package includes a [demo scene] (https://drive.google.com/file/d/1uy5wENqu_zz7cZ877s9jr50xRv22LVw5/view?usp=sharing) with the base's first/third-person player and a hall walked in order, with a wall panel at each stop that says what to try. `Tab` opens the inventory, `E` interacts.
 
 - **Goods to sell** — a crate of valuables, armour, meds and rations for the sell box.
 - **Traders in roubles, dollars and euros** — each with its own stock, terms and loyalty levels: limited offers with long and short timers, offers for barter, an offer that opens at a higher level, offers limited per customer, a trader that buys only meds and provisions, and one with a **rotating assortment** rolled from a loot table.
