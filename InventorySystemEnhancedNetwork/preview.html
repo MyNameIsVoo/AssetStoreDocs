@@ -1,0 +1,269 @@
+<!doctype html><meta charset="utf-8"><title>Preview — </title><style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0}
+.md{max-width:980px;margin:0 auto;padding:32px 40px 80px;background:#0d1117}
+h1{font-size:2em;border-bottom:1px solid #30363d;padding-bottom:.3em;margin-top:1.6em}
+h2{font-size:1.5em;border-bottom:1px solid #30363d;padding-bottom:.3em;margin-top:1.4em}
+hr{border:0;border-top:4px solid #30363d;margin:16px 0}
+img{max-width:100%;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+img[src*="shields"]{box-shadow:none;border-radius:0;vertical-align:middle}
+blockquote{border-left:4px solid #3d444d;color:#9198a1;margin:0;padding:0 1em}
+code{background:#161b22;padding:.15em .4em;border-radius:4px;font-size:.9em}
+a{color:#4493f8;text-decoration:none}a:hover{text-decoration:underline}
+li{margin:.2em 0}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #30363d;padding:6px 13px}th{background:#161b22}
+</style><div class="md"><p style="color:#9198a1">Preview only (not in README): trailer</p><video src="Trailer.mp4" controls style="width:100%;border-radius:6px"></video><h1>Support</h1>
+<hr />
+<p><a href="https://ko-fi.com/erochinsam"><img alt="Ko-Fi" src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" /></a> <a href="https://patreon.com/ErochinSam"><img alt="Patreon" src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" /></a> <a href="https://boosty.to/erochinsam/donate"><img alt="Boostry" src="https://img.shields.io/badge/Boosty-F16061?style=for-the-badge&amp;logo=boosty&amp;logoColor=white" /></a>
+<img alt="GitHub Follow" src="https://img.shields.io/github/followers/MyNameIsVoo?label=MyNameIsVoo&amp;style=social" /></p>
+<blockquote>
+<p>Don't forget to leave feedback! It helps me a lot in development!</p>
+</blockquote>
+<p><img alt="Start Image" src="images/CardImage_420x280.png" /></p>
+<h1>Inventory System Enhanced — Network</h1>
+<hr />
+<p><img alt="C#" src="https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" /> <img alt="Unity" src="https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&amp;logo=unity&amp;logoColor=white" /> <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge" /></p>
+<p><img alt="Start Image" src="images/Screenshot_0.png" /></p>
+<p>Multiplayer for any game built on <a href="https://u3d.as/4e9u">Inventory System Enhanced</a>: co-op survival, RPG, looter or shooter. The server runs every move; clients send their operations, see the result at once through prediction and are corrected by the server's state. Players own their inventories, shared crates and bodies are looted from both sides, world items travel with their position. The core does not depend on a network library, and the add-on edits no file of the base.</p>
+<p>Find the asset on Unity <a href="https://u3d.as/4gc2">Asset Store</a>.</p>
+<blockquote>
+<p>Requires <strong><a href="https://u3d.as/4e9u">Inventory System Enhanced</a> 1.1.0 or newer</strong> and the <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a> 1.1.0 or newer</strong> — separate assets that are <strong>not included</strong> in this package. Import them first, then the add-on. The demo and the Netcode adapter need <strong>Netcode for GameObjects</strong> (a free Unity package).</p>
+</blockquote>
+<p>Discussion on the <a href="https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877">Unity forum</a> · documentation of the base: <a href="../InventorySystemEnhanced/README.md">Inventory System Enhanced</a>.</p>
+<p><a href="https://www.youtube.com/@voochannel7151"><img alt="YouTube" src="https://img.shields.io/badge/Watch_Video-YouTube-%23FF0000.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=white" /></a></p>
+<h1>About</h1>
+<hr />
+<p><img alt="Start Image" src="images/CoverImage_1950x1300.png" /></p>
+<p><strong>About:</strong></p>
+<p>Inventory System Enhanced — Network turns the base's inventory into a multiplayer one without touching the base. The add-on replaces three DI bindings (the operation executor, the item id provider and the authority) and nothing else changes for the UI, the world, the player or the other add-ons. Every operation of the base and of the other add-ons — move, rotate, equip, split, merge, use, drop, pick up, buy, craft — travels over the network as it is: a client sends it as a request, the server validates it, runs it through the base executor and answers with a result. A client never changes the truth by itself.</p>
+<p><strong>Features:</strong></p>
+<p><em>Authority and prediction</em></p>
+<ul>
+<li>The server checks and runs every operation; a host plays as server and client; offline play is unchanged</li>
+<li>Client prediction: your own moves show at once and are confirmed or rolled back by the server's state, the requests still waiting are replayed on top</li>
+<li>Late refusals reach the UI through an event, with the refusal reason</li>
+<li>13 named refusal reasons (<code>network.NotYours</code>, <code>network.OutOfReach</code>, <code>network.RateLimited</code>, <code>network.TooEarly</code>…)</li>
+</ul>
+<p><em>Access</em></p>
+<ul>
+<li>Claims per connection: who controls which inventory; the host's own claim included</li>
+<li>Shared inventories (crates, bodies) with their own filters, groups, view or act levels</li>
+<li>"Also open" badges: see who else has the container open; exclusive containers — one player at a time</li>
+<li>Reach checks: a request from afar is refused</li>
+<li>Server-only operations that a client can never send</li>
+</ul>
+<p><em>Replication</em></p>
+<ul>
+<li>One <code>state</code> message per client per frame, however many operations ran</li>
+<li>Delta patches: a changed inventory goes as the item records that changed, not whole; Deflate compression above a size</li>
+<li>Interest management by distance: a client gets only the inventories it controls, has open or stands near, and the world items near its characters; your own rules plug in through <code>IInventoryInterest</code> and <code>IWorldInterest</code></li>
+<li>World items replicated with their position: drop and pick up</li>
+<li>Module states of other add-ons (crafting stations, traders) replicated in the same message</li>
+</ul>
+<p><em>Safety</em></p>
+<ul>
+<li>Strict wire reading, request size cap, token-bucket rate limit, sequence check</li>
+<li>Use-time check: the server rejects a use that finishes before it could</li>
+<li>Hash checks: clients send hashes of what they hold every few seconds; the server answers any difference with the whole state, so a silent desync heals itself</li>
+<li>A violation event for your own kick or ban logic</li>
+</ul>
+<p><em>Sessions</em></p>
+<ul>
+<li>A welcome handshake with a protocol and settings check; late join gets the whole state</li>
+<li>Reconnect within a grace period keeps a player's claims and inventories</li>
+<li>Player profiles per account for a dedicated server, with a pluggable store (<code>IPlayerProfileStore</code>; a JSON file per account by default)</li>
+</ul>
+<p><em>Transports</em></p>
+<ul>
+<li>Netcode for GameObjects adapter with a two-player demo</li>
+<li>Fish-Net 4 and Mirror adapters, each with a sample scene</li>
+<li>A loopback transport (no network, with latency, jitter and fake clients) for tests</li>
+<li>Your own transport through one interface, <code>IInventoryTransport</code></li>
+</ul>
+<p><em>Editor and code</em></p>
+<ul>
+<li>Network, Server log and Network traffic pages in the Debugger, Setup Wizard checks, installer inspector, samples in the Welcome window</li>
+<li>Automated tests and a test bed for your own</li>
+<li>Full C# source in separate assemblies: runtime, three adapters, editor, demo — the compiler keeps the runtime free of any network library</li>
+<li>Texts in English and Russian (editor, manual, demo)</li>
+<li>Works together with every other Inventory System Enhanced add-on</li>
+</ul>
+<p><img alt="Start Image" src="images/Screenshot_1.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_2.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_3.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_4.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_5.png" /></p>
+<h1>How it works</h1>
+<hr />
+<ol>
+<li>A client does something — drags an item, uses a medkit, opens a crate. The base builds an operation as always.</li>
+<li>The client applies it to its own copy at once (<em>prediction</em>) and sends it to the server as a request with a sequence number.</li>
+<li>The server checks who may act (claims, groups, reach, rate, use time), runs the operation through the base executor and collects everything that changed during the frame.</li>
+<li>At the end of the frame each client gets <strong>one</strong> <code>state</code> message: the inventories it follows as patches, its slice of the world, the module states, and the numbers of its requests the state confirms.</li>
+<li>The client replaces the inventories involved with the server's version and applies the requests still waiting on top. A refused move simply snaps back.</li>
+<li>Every few seconds the client sends hashes of what it holds; a difference is answered with the whole state.</li>
+</ol>
+<p>Measured in the demo scene (Loopback, three clients, the demo's items, per client):</p>
+<table>
+<thead>
+<tr>
+<th>What changes</th>
+<th>Delta + compression (default)</th>
+<th>Whole, compressed</th>
+<th>Whole, not compressed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One item moved in a stash of 78 items</td>
+<td><strong>389 B</strong></td>
+<td>3 286 B</td>
+<td>15 545 B</td>
+</tr>
+<tr>
+<td>Ten items dropped into the world in one frame</td>
+<td><strong>977 B</strong></td>
+<td>3 940 B</td>
+<td>16 935 B</td>
+</tr>
+<tr>
+<td>Full state on connect (4 inventories and the world)</td>
+<td>4 635 B</td>
+<td>4 615 B</td>
+<td>21 309 B</td>
+</tr>
+</tbody>
+</table>
+<p>Bytes are the payload of the <code>state</code> message without the transport's headers. Your numbers depend on your items and your transport.</p>
+<h1>Editor tools</h1>
+<hr />
+<p>The add-on adds its pages to the base's tools — <strong>Tools › Inventory › Debugger</strong>, the Setup Wizard, Welcome and Manual. They are built on the <a href="https://u3d.as/3ua7">C.O.R.E.</a> Editor Kit and share the base's language setting.</p>
+<h2>Network</h2>
+<p><img alt="Start Image" src="images/Editor_Network.png" /></p>
+<p>In Play Mode, the role of this machine (host, client or dedicated server), the transport, the executor, every connection with the inventories it controls, and the settings in force.</p>
+<h2>Server log</h2>
+<p><img alt="Start Image" src="images/Editor_ServerLog.png" /></p>
+<p>Every request the server received, with the connection it came from and the result. Filter refusals, search by operation, code or connection, copy the log.</p>
+<h2>Network traffic</h2>
+<p><img alt="Start Image" src="images/Editor_Traffic.png" /></p>
+<p>Messages by type, sent and received, in count and bytes; how many states went whole and how many as patches; the result of the hash checks and the misses of the prediction. Reset it to measure one action.</p>
+<h2>Setup Wizard</h2>
+<p>The add-on adds its own checks to the base's Setup Wizard: the version of the base, Netcode for GameObjects, and the transport adapters — it tells when a library is in the project but its adapter is not compiled.</p>
+<h2>Welcome</h2>
+<p>The Welcome window lists the samples: the Netcode demo, and the Fish-Net and Mirror demos that install from there.</p>
+<h2>Manual</h2>
+<p>The documentation inside the editor, in the base's Manual under the group <em>Network</em>: overview, architecture, message flow, change detection, reconciliation, module state, item ids, authority rules, what is replicated, setup, the demos, testing with the loopback transport, base gaps, settings, and the scripting API. The same chapters ship as Markdown files.</p>
+<h1>Demo</h1>
+<hr />
+<p>The package includes a demo scene for two players in one editor (<code>Demo/InventoryNetworkDemo.unity</code>) on Netcode for GameObjects and Unity's <strong>Multiplayer Play Mode</strong>: the main editor hosts, Player 2 joins by itself. Each player has a character and a stash of its own; a loot crate and the world are shared. The hall has a shared crate, a body to loot and items on the ground for both players to fight over, with signs that explain what to try.</p>
+<p>Things to try — walk with <code>WASD</code> in each window (click into it first), <code>Tab</code> opens the inventory, hold <code>E</code> to open a crate:</p>
+<ul>
+<li><strong>Also open.</strong> Open the crate with both players: each sees "Also open" with the other's name.</li>
+<li><strong>Loot together.</strong> Take an item from the crate on one side and watch it vanish on the other.</li>
+<li><strong>Yours is yours.</strong> A request that touches the other player's inventory is refused with <code>network.NotYours</code> — watch the console and the Server log.</li>
+<li><strong>Interest.</strong> Walk one player out of range: the crate stops following. Walk back and it arrives whole again.</li>
+<li><strong>Reconnect.</strong> Press Disconnect in Player 2's window, then Client: Player 2 comes back with the very items it had.</li>
+</ul>
+<p>Fish-Net and Mirror demos are packed as samples (<code>Samples/FishNetDemo.unitypackage</code>, <code>Samples/MirrorDemo.unitypackage</code>) and install from <strong>Welcome › Samples</strong> — they need Fish-Net 4 or Mirror in the project.</p>
+<h1>Works with other add-ons</h1>
+<hr />
+<p>The add-on works together with every other Inventory System Enhanced add-on. Operations of <a href="../InventorySystemEnhancedCrafting/README.md">Crafting</a> and <a href="../InventorySystemEnhancedTrading/README.md">Trading</a> travel over the network without any code, and their state is replicated through module states.</p>
+<ul>
+<li><a href="../InventorySystemEnhanced/README.md">Inventory System Enhanced</a> — the base, on the <a href="https://u3d.as/4e9u">Asset Store</a></li>
+<li><a href="../InventorySystemEnhancedCrafting/README.md">Inventory System Enhanced — Crafting</a> on the <a href="https://u3d.as/4g2n">Asset Store</a></li>
+<li><a href="../InventorySystemEnhancedTrading/README.md">Inventory System Enhanced — Trading</a> on the <a href="https://u3d.as/4gbS">Asset Store</a></li>
+</ul>
+<h1>Compatibility</h1>
+<hr />
+<p><img alt="Unity" src="https://img.shields.io/badge/Tested-Unity6-000.svg" />
+Compatible with the following versions of <strong>Unity</strong>:
+- <strong>Unity 6000.0</strong> or higher (tested on <strong>6000.3</strong>, Netcode for GameObjects 2.13.3)</p>
+<p>Supported render-pipelines (as the base):
+- <img alt="Unity" src="https://img.shields.io/badge/BuildIn-000.svg" />
+- <img alt="Unity" src="https://img.shields.io/badge/URP-000.svg" /> <em>(see the <a href="../InventorySystemEnhanced/README.md#urp-fix">URP fix</a> of the base)</em></p>
+<p>Not Supported render-pipelines:
+- <img alt="Unity" src="https://img.shields.io/badge/HDRP-000.svg" /></p>
+<p>Requires:
+- <strong><a href="https://u3d.as/4e9u">Inventory System Enhanced</a> 1.1.0+</strong> (not included)
+- <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a> 1.1.0+</strong> (not included)
+- Scripting Backend <strong>Mono</strong>, Api Compatibility Level <strong>.NET Standard 2.1</strong> or newer, Managed Stripping <strong>Disabled</strong></p>
+<p>Unity packages:
+- <strong>Netcode for GameObjects</strong> — for the Netcode adapter and the demo
+- <strong>Multiplayer Play Mode</strong> — for the demo in one editor
+- <strong>Test Framework</strong> — for the tests
+- <strong>Fish-Net 4</strong> or <strong>Mirror</strong> (free, separate) — only for their adapters; the adapters compile only where the library is present</p>
+<p>Transports:</p>
+<table>
+<thead>
+<tr>
+<th>Transport</th>
+<th>Adapter</th>
+<th>Needs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Netcode for GameObjects</td>
+<td><code>NgoInventoryTransport</code></td>
+<td><code>com.unity.netcode.gameobjects</code>, demo scene included</td>
+</tr>
+<tr>
+<td>Fish-Net</td>
+<td><code>FishNetInventoryTransport</code></td>
+<td>Fish-Net 4.0+, demo as a sample</td>
+</tr>
+<tr>
+<td>Mirror</td>
+<td><code>MirrorInventoryTransport</code></td>
+<td>Mirror, demo as a sample</td>
+</tr>
+<tr>
+<td>Loopback</td>
+<td><code>LoopbackTransport</code></td>
+<td>nothing — tests in one process, with latency, jitter and fake clients</td>
+</tr>
+<tr>
+<td>Your own</td>
+<td><code>IInventoryTransport</code></td>
+<td>reliable ordered delivery of <code>byte[]</code></td>
+</tr>
+</tbody>
+</table>
+<p>Input: mouse and keyboard, as the base. Your game spawns and moves the players; the add-on replicates their inventories.</p>
+<h1>Platform</h1>
+<hr />
+<p><img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&amp;logo=windows&amp;logoColor=white" /> <img alt="Linux" src="https://img.shields.io/badge/Linux-0078D6?style=for-the-badge&amp;logo=linux&amp;logoColor=white" /> <img alt="MacOS" src="https://img.shields.io/badge/MacOS-0078D6?style=for-the-badge&amp;logo=apple&amp;logoColor=white" /></p>
+<p>PC only. The Mono backend and disabled stripping, as C.O.R.E. requires, rule out iOS, WebGL and consoles.</p>
+<h1>Before Run</h1>
+<hr />
+<ol>
+<li>Import the <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a></strong> (1.1.0 or newer) and <strong><a href="https://u3d.as/4e9u">Inventory System Enhanced</a></strong> (1.1.0 or newer) into a Unity 6 project.</li>
+<li>Install <strong>Netcode for GameObjects</strong> and <strong>Multiplayer Play Mode</strong> from the Package Manager, then import <strong>Inventory System Enhanced — Network</strong>.</li>
+<li>Open <strong>Tools › Inventory › Setup Wizard</strong> and let it fix what it finds.</li>
+<li>Open <code>Network/Demo/InventoryNetworkDemo.unity</code>, open <strong>Window › Multiplayer › Multiplayer Play Mode</strong>, activate Player 2 and press Play.</li>
+</ol>
+<h2>Your own scene</h2>
+<p>Follow the <strong>Setup</strong> chapter of the Manual (<strong>Tools › Inventory › Manual</strong>, group <em>Network</em>). In short:</p>
+<ol>
+<li>Add <code>NetworkInventoryInstaller</code> to the Scene Context object and put it into the Installers list <strong>after</strong> <code>InventoryInstaller</code> — it rebinds what the base bound, so placed before it Zenject finds two executors and fails.</li>
+<li>Pick the transport: add <code>NgoInventoryTransport</code> (or the Fish-Net or Mirror one) to a scene object and drag it into the installer's <code>Transport</code> field. Leave the field empty for the loopback transport.</li>
+<li>Give every replicated owner the same <code>PersistentKey</code> on every machine, and claim each player's inventories for its connection on the server.</li>
+<li>On each machine tell the screen which character is its own: <code>LocalInventoryOwners.Set(characterOwnerId, stashOwnerId)</code>.</li>
+<li>Register an <code>IItemEffectReceiver</code> for every character on the server, so that consuming works.</li>
+</ol>
+<p>A client turns its inventory save off by itself once the server welcomes it; the server and the host keep saving. For a dedicated server, <code>PlayerProfiles</code> keeps each player's inventories by account.</p>
+<h1>Contacts</h1>
+<hr />
+<p><a href="https://www.facebook.com/profile.php?id=100004418195249"><img alt="Facebook" src="https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&amp;logo=Facebook&amp;logoColor=white" /></a> <a href="https://www.instagram.com/sam.eroch/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&amp;logo=Instagram&amp;logoColor=white" /></a> <a href="https://www.linkedin.com/in/sam-erochin-927a629b/"><img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a> <a href="https://x.com/VooChannel"><img alt="X" src="https://img.shields.io/badge/X-%23000000.svg?style=for-the-badge&amp;logo=X&amp;logoColor=white" /></a> <a href="https://www.youtube.com/@voochannel7151"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=white" /></a> <a href="https://discord.gg/d8Q7VEYk"><img alt="Discord" src="https://img.shields.io/badge/Discord-%23FF0000.svg?style=for-the-badge&amp;logo=Discord&amp;logoColor=white" /></a></p>
+<p>E-mail: choco.16mail@mail.ru
+Forum: <a href="https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877">Unity Discussions</a>
+My other <a href="https://assetstore.unity.com/publishers/18484">ASSETS</a></p>
+<h1>Bug-reports</h1>
+<hr />
+<p>If you find a bug or have any suggestions for improvement, please let us know: choco.16mail@mail.ru</p>
+<h1>Refund policy</h1>
+<hr />
+<p>The refund policy is the same as for the base asset: see <a href="../InventorySystemEnhanced/README.md#refund-policy">Refund policy</a> of Inventory System Enhanced.</p>
+<h1>Updates</h1>
+<hr />
+<p><strong>1.0.0</strong>
+First release</p></div>

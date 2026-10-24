@@ -1,0 +1,183 @@
+<!doctype html><meta charset="utf-8"><title>Preview — </title><style>
+body{background:#0d1117;color:#e6edf3;font:16px/1.6 -apple-system,Segoe UI,Helvetica,Arial,sans-serif;margin:0}
+.md{max-width:980px;margin:0 auto;padding:32px 40px 80px;background:#0d1117}
+h1{font-size:2em;border-bottom:1px solid #30363d;padding-bottom:.3em;margin-top:1.6em}
+h2{font-size:1.5em;border-bottom:1px solid #30363d;padding-bottom:.3em;margin-top:1.4em}
+hr{border:0;border-top:4px solid #30363d;margin:16px 0}
+img{max-width:100%;border-radius:6px;box-shadow:0 2px 12px rgba(0,0,0,.6)}
+img[src*="shields"]{box-shadow:none;border-radius:0;vertical-align:middle}
+blockquote{border-left:4px solid #3d444d;color:#9198a1;margin:0;padding:0 1em}
+code{background:#161b22;padding:.15em .4em;border-radius:4px;font-size:.9em}
+a{color:#4493f8;text-decoration:none}a:hover{text-decoration:underline}
+li{margin:.2em 0}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #30363d;padding:6px 13px}th{background:#161b22}
+</style><div class="md"><p style="color:#9198a1">Preview only (not in README): trailer</p><video src="Trailer.mp4" controls style="width:100%;border-radius:6px"></video><h1>Support</h1>
+<hr />
+<p><a href="https://ko-fi.com/erochinsam"><img alt="Ko-Fi" src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" /></a> <a href="https://patreon.com/ErochinSam"><img alt="Patreon" src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" /></a> <a href="https://boosty.to/erochinsam/donate"><img alt="Boostry" src="https://img.shields.io/badge/Boosty-F16061?style=for-the-badge&amp;logo=boosty&amp;logoColor=white" /></a>
+<img alt="GitHub Follow" src="https://img.shields.io/github/followers/MyNameIsVoo?label=MyNameIsVoo&amp;style=social" /></p>
+<blockquote>
+<p>Don't forget to leave feedback! It helps me a lot in development!</p>
+</blockquote>
+<p><img alt="Start Image" src="images/CardImage_420x280.png" /></p>
+<h1>Inventory System Enhanced — Crafting</h1>
+<hr />
+<p><img alt="C#" src="https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&amp;logo=csharp&amp;logoColor=white" /> <img alt="Unity" src="https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&amp;logo=unity&amp;logoColor=white" /> <img alt="Version" src="https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge" /></p>
+<p><img alt="Start Image" src="images/Screenshot_0.png" /></p>
+<p>Crafting for any game built on <a href="https://u3d.as/4e9u">Inventory System Enhanced</a>: survival, RPG, adventure, looter or shooter. A station in the scene keeps its own inventory for every crafter. A craft spends its inputs at once, runs on game time, and the finished items wait in the station's output grid until the player takes them. Recipes are JSON, every step is a validated operation, and the add-on edits no file of the base.</p>
+<p>Find the asset on Unity <a href="https://u3d.as/4g2n">Asset Store</a>.</p>
+<blockquote>
+<p>Requires <strong><a href="https://u3d.as/4e9u">Inventory System Enhanced</a> 1.1.0 or newer</strong> and the <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a> 1.1.0 or newer</strong> — separate assets that are <strong>not included</strong> in this package. Import them first, then the add-on. The Setup Wizard checks everything the add-on needs and fixes most of it with one click.</p>
+</blockquote>
+<p>Discussion on the <a href="https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877">Unity forum</a> · documentation of the base: <a href="../InventorySystemEnhanced/README.md">Inventory System Enhanced</a>.</p>
+<p><a href="https://www.youtube.com/@voochannel7151"><img alt="YouTube" src="https://img.shields.io/badge/Watch_Video-YouTube-%23FF0000.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=white" /></a></p>
+<h1>About</h1>
+<hr />
+<p><img alt="Start Image" src="images/CoverImage_1950x1300.png" /></p>
+<p><strong>About:</strong></p>
+<p>Inventory System Enhanced — Crafting adds crafting stations to the base's inventory without touching the base. A station is an ordinary inventory with its own jobs and an output grid; its panel lists the station's recipes, shows what you have and what is missing, and starts a craft. The craft spends the inputs when it starts, runs on game time (or on the real clock, also while the game is closed) and puts the result into the output grid, where the player drags it out. Every step — start, finish, cancel, learn, unlock, upgrade, burn fuel, power, examine — is a validated operation with a clear refusal reason, which keeps the crafting consistent, savable and ready for multiplayer.</p>
+<p><strong>Features:</strong></p>
+<p><em>Stations</em></p>
+<ul>
+<li>A personal station per crafter or one station shared by everyone</li>
+<li>Levels that add parallel crafts and speed; reached by crafting or bought with items</li>
+<li>Station layouts with output, tools and fuel grids</li>
+<li>A sign over the station in the world: idle, crafting with the share done, ready, no fuel</li>
+</ul>
+<p><em>Recipes and crafts</em></p>
+<ul>
+<li>Inputs by item or by class, tools that must be carried and come back, outputs with chances, byproducts, a minimum station level, craft counts</li>
+<li>Crafts run on game time or on the real clock, also while the game is closed</li>
+<li>Cancel loses the inputs or refunds them, per recipe</li>
+<li>A job of several crafts delivers each as its time is up</li>
+<li>Your own conditions (<code>ICraftingCondition</code>) and craft-time modifiers (<code>ICraftTimeModifier</code>) plug in through interfaces</li>
+<li>Grant a recipe from code — a quest reward</li>
+</ul>
+<p><em>Blueprints</em></p>
+<ul>
+<li>Blueprints are items that teach locked recipes, kept per crafter</li>
+<li>A rarer blueprint crafts rarer items</li>
+<li>A recipe not learned does not tell what it takes: it shows <code>???</code> and the blueprint that unlocks it</li>
+</ul>
+<p><em>Salvage</em></p>
+<ul>
+<li>Disassembly recipes and a <em>Disassemble</em> action in the context menu of a carried item</li>
+<li>A bench that burns fuel and has a power switch; fuel canisters and scrap come with the package</li>
+</ul>
+<p><em>Panel</em></p>
+<ul>
+<li>Recipe list with have/need chips, tools marked in blue, anything missing in red</li>
+<li>Favourites, a "craftable only" filter, search and sort by the base's filter bar</li>
+<li>A recipe window drawn as a graph: inputs, tools and outputs around the station</li>
+<li><em>Take all</em>, <em>Upgrade</em>, ready notices and a status line that says what the station does</li>
+<li>A "Used in crafts" block in the item window; a wrench on every item that is a tool of an open station's recipe</li>
+</ul>
+<p><em>Rules</em></p>
+<ul>
+<li>9 validated operations and 25 named refusal reasons</li>
+<li>The output grid takes nothing from outside: anything that would bring an item in is refused, rearranging and taking out are allowed</li>
+<li>If the output does not fit, the job stays <em>ready</em> and is tried again — nothing is created halfway</li>
+</ul>
+<p><em>Saving and architecture</em></p>
+<ul>
+<li>Jobs, learned recipes, station levels, fuel, power and favourites are saved with the base's save</li>
+<li>A job whose station is not in the scene keeps its time and finishes when the station comes back</li>
+<li>Network-ready: finishing runs on the authority, the state replicates as a module state — works with the Network add-on without extra code</li>
+<li>The add-on edits no file of the base; full C# source in separate assemblies</li>
+<li>Texts in English and Russian (runtime, editor, manual)</li>
+<li>Works together with every other Inventory System Enhanced add-on</li>
+</ul>
+<p><em>Content</em></p>
+<ul>
+<li>Sample stations: a workbench, a medstation and a salvage bench with fuel and a power switch, each with levels</li>
+<li>Sample recipes for the base's items: crafting, medicine, salvage; some locked behind blueprints</li>
+<li>Blueprints, a fuel canister and scrap with FBX models, prefabs and icons</li>
+</ul>
+<p><img alt="Start Image" src="images/Screenshot_1.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_2.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_3.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_4.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_5.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_6.png" /></p>
+<p><img alt="Start Image" src="images/Screenshot_7.png" /></p>
+<h1>Editor tools</h1>
+<hr />
+<p>The add-on adds its tools to the base's: <strong>Tools › Inventory</strong>. The windows are built on the <a href="https://u3d.as/3ua7">C.O.R.E.</a> Editor Kit and share the base's language setting.</p>
+<h2>New Recipe</h2>
+<p><img alt="Start Image" src="images/Editor_NewRecipe.png" /></p>
+<p>A step-by-step wizard (<strong>Tools › Inventory › New Recipe</strong>): id, station, craft time, whether a blueprint must teach it, then the items. A live json preview of the future entry is shown while you fill the steps. The result lands in the Config Editor as an unsaved edit.</p>
+<h2>Config Editor</h2>
+<p><img alt="Start Image" src="images/Editor_ConfigEditor.png" /></p>
+<p>The add-on's recipes and crafting stations are two more pages of the base's Config Editor, edited as forms with the same checks: item references offered as lists, a <em>Problems</em> page for everything broken, <em>Rename</em> that rewrites every reference, Diff and Revert before you save. Recipe checks run there too.</p>
+<h2>Setup Wizard</h2>
+<p><img alt="Start Image" src="images/Editor_SetupWizard.png" /></p>
+<p>The add-on adds its own check to the base's Setup Wizard — the version of the base it needs — next to the base's checks, with the same one-click fixes.</p>
+<h2>Debugger</h2>
+<p>A <em>Crafting</em> page in the base's Debugger, for watching the add-on at work in Play Mode.</p>
+<h2>Manual</h2>
+<p>The documentation inside the editor, in the base's Manual under the group <em>Crafting</em>: overview, what it adds, setup, configs, rules, ids and codes, saving, the extension points used, base gaps, and the automated tests. The same chapters ship as Markdown files.</p>
+<h1>Demo</h1>
+<hr />
+<p>The package includes a playable demo scene (<code>Demo/CraftingDemo.unity</code>) built like the base's demo: a hall of bays walked in order, each with a wall panel that says what to try. The supplies crate holds the inputs and tools of every recipe; then a personal workbench, a medstation, a workbench shared by everyone, and a salvage bench across from it that takes items apart and burns fuel canisters from the crate. Every station carries a sign. The whole demo lives in one folder and can be deleted without breaking the add-on.</p>
+<p>Walk to a station and hold <code>E</code> to open its panel; <code>Tab</code> opens the inventory.</p>
+<p>In the demo the game restores the last save, so turn off <code>InventoryBoot.ContinueFromSave</code> once to see the starting kit.</p>
+<h1>Works with other add-ons</h1>
+<hr />
+<p>The add-on works together with every other Inventory System Enhanced add-on. With <a href="../InventorySystemEnhancedNetwork/README.md">Network</a>, crafting works over the network with no extra code: a personal station replicates like any persistent inventory, and the jobs and learned recipes reach the clients as a module state.
+- <a href="../InventorySystemEnhanced/README.md">Inventory System Enhanced</a> — the base, on the <a href="https://u3d.as/4e9u">Asset Store</a>
+- <a href="../InventorySystemEnhancedNetwork/README.md">Inventory System Enhanced — Network</a> on the <a href="https://u3d.as/4gc2">Asset Store</a>
+- <a href="../InventorySystemEnhancedTrading/README.md">Inventory System Enhanced — Trading</a> on the <a href="https://u3d.as/4gbS">Asset Store</a></p>
+<h1>Compatibility</h1>
+<hr />
+<p><img alt="Unity" src="https://img.shields.io/badge/Tested-Unity6-000.svg" />
+Compatible with the following versions of <strong>Unity</strong>:
+- <strong>Unity 6000.0</strong> or higher (tested on <strong>6000.3</strong>)</p>
+<p>Supported render-pipelines (as the base):
+- <img alt="Unity" src="https://img.shields.io/badge/BuildIn-000.svg" />
+- <img alt="Unity" src="https://img.shields.io/badge/URP-000.svg" /> <em>(see the <a href="../InventorySystemEnhanced/README.md#urp-fix">URP fix</a> of the base — the add-on's two Standard materials are converted by the same Setup Wizard step)</em></p>
+<p>Not Supported render-pipelines:
+- <img alt="Unity" src="https://img.shields.io/badge/HDRP-000.svg" /></p>
+<p>Requires:
+- <strong><a href="https://u3d.as/4e9u">Inventory System Enhanced</a> 1.1.0+</strong> (not included)
+- <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a> 1.1.0+</strong> (not included)
+- Scripting Backend <strong>Mono</strong>, Api Compatibility Level <strong>.NET Standard 2.1</strong> or newer, Managed Stripping <strong>Disabled</strong></p>
+<p>Unity packages: <strong>uGUI</strong> with <strong>TextMesh Pro</strong>; <strong>Test Framework</strong> for the tests.</p>
+<p>Input: mouse and keyboard, as the base; no gamepad navigation or touch in the panel yet.</p>
+<p>Limits: one craft job per recipe per station, no queue of different recipes yet.</p>
+<h1>Platform</h1>
+<hr />
+<p><img alt="Windows" src="https://img.shields.io/badge/Windows-0078D6?style=for-the-badge&amp;logo=windows&amp;logoColor=white" /> <img alt="Linux" src="https://img.shields.io/badge/Linux-0078D6?style=for-the-badge&amp;logo=linux&amp;logoColor=white" /> <img alt="MacOS" src="https://img.shields.io/badge/MacOS-0078D6?style=for-the-badge&amp;logo=apple&amp;logoColor=white" /></p>
+<p>PC only. The Mono backend and disabled stripping, as C.O.R.E. requires, rule out iOS, WebGL and consoles.</p>
+<h1>Before Run</h1>
+<hr />
+<ol>
+<li>Import the <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a></strong> (1.1.0 or newer) and <strong><a href="https://u3d.as/4e9u">Inventory System Enhanced</a></strong> (1.1.0 or newer) into a Unity 6 project.</li>
+<li>Import <strong>Inventory System Enhanced — Crafting</strong>.</li>
+<li>Open <strong>Tools › Inventory › Setup Wizard</strong> and let it fix what it finds.</li>
+<li>Open <code>Crafting/Demo/CraftingDemo.unity</code> and press Play. Walk to a station and hold <code>E</code>.</li>
+<li>Make your own recipe with <strong>Tools › Inventory › New Recipe</strong>.</li>
+</ol>
+<h2>Your own scene</h2>
+<p>Follow the <strong>Setup</strong> chapter of the Manual (<strong>Tools › Inventory › Manual</strong>, group <em>Crafting</em>), after wiring the base scene. In short:</p>
+<ol>
+<li>Add <code>CraftingInstaller</code> and <code>CraftingUiInstaller</code> to the Scene Context object and to the <strong>end</strong> of its Installers list, after the base installers — an installer missing from that list never runs.</li>
+<li>Assign <code>PrefabsUI/CraftingPanel.prefab</code> to <code>CraftingUiInstaller.PanelPrefab</code>, and <code>PrefabsUI/CraftingItemInfoModules.asset</code> to its <code>InfoModules</code> for the "used in crafts" block of the item window.</li>
+<li>Place a workbench: an object with a collider and a <code>CraftingStationInteractable</code> (layout <code>crafting_station_workbench</code>, station key <code>workbench_01</code>).</li>
+<li>Each further station needs its own <code>StationKey</code>, a layout <code>crafting_station_&lt;id&gt;</code> with a grid named <code>output</code>, and recipes with <code>"Station": "&lt;id&gt;"</code>.</li>
+<li><code>CraftingInstaller.Settings.CrafterLayouts</code> names the inventories that craft; <code>RealTime</code> runs the crafts on the clock.</li>
+</ol>
+<h1>Contacts</h1>
+<hr />
+<p><a href="https://www.facebook.com/profile.php?id=100004418195249"><img alt="Facebook" src="https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&amp;logo=Facebook&amp;logoColor=white" /></a> <a href="https://www.instagram.com/sam.eroch/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&amp;logo=Instagram&amp;logoColor=white" /></a> <a href="https://www.linkedin.com/in/sam-erochin-927a629b/"><img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a> <a href="https://x.com/VooChannel"><img alt="X" src="https://img.shields.io/badge/X-%23000000.svg?style=for-the-badge&amp;logo=X&amp;logoColor=white" /></a> <a href="https://www.youtube.com/@voochannel7151"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=white" /></a> <a href="https://discord.gg/d8Q7VEYk"><img alt="Discord" src="https://img.shields.io/badge/Discord-%23FF0000.svg?style=for-the-badge&amp;logo=Discord&amp;logoColor=white" /></a></p>
+<p>E-mail: choco.16mail@mail.ru
+Forum: <a href="https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877">Unity Discussions</a>
+My other <a href="https://assetstore.unity.com/publishers/18484">ASSETS</a></p>
+<h1>Bug-reports</h1>
+<hr />
+<p>If you find a bug or have any suggestions for improvement, please let us know: choco.16mail@mail.ru</p>
+<h1>Refund policy</h1>
+<hr />
+<p>The refund policy is the same as for the base asset: see <a href="../InventorySystemEnhanced/README.md#refund-policy">Refund policy</a> of Inventory System Enhanced.</p>
+<h1>Updates</h1>
+<hr />
+<p><strong>1.0.0</strong>
+First release</p></div>

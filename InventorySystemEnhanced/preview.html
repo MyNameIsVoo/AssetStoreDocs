@@ -10,6 +10,7 @@ blockquote{border-left:4px solid #3d444d;color:#9198a1;margin:0;padding:0 1em}
 code{background:#161b22;padding:.15em .4em;border-radius:4px;font-size:.9em}
 a{color:#4493f8;text-decoration:none}a:hover{text-decoration:underline}
 li{margin:.2em 0}
+table{border-collapse:collapse;margin:1em 0}th,td{border:1px solid #30363d;padding:6px 13px}th{background:#161b22}
 </style><div class="md"><p style="color:#9198a1">Preview only (not in README): trailer</p><video src="Trailer.mp4" controls style="width:100%;border-radius:6px"></video><p style="color:#9198a1">Music: <a href="Trailer_Music.mp3">Trailer_Music.mp3</a></p><h1>Support</h1>
 <hr />
 <p><a href="https://ko-fi.com/erochinsam"><img alt="Ko-Fi" src="https://img.shields.io/badge/Ko--fi-F16061?style=for-the-badge&amp;logo=ko-fi&amp;logoColor=white" /></a> <a href="https://patreon.com/ErochinSam"><img alt="Patreon" src="https://img.shields.io/badge/Patreon-F96854?style=for-the-badge&amp;logo=patreon&amp;logoColor=white" /></a> <a href="https://boosty.to/erochinsam/donate"><img alt="Boostry" src="https://img.shields.io/badge/Boosty-F16061?style=for-the-badge&amp;logo=boosty&amp;logoColor=white" /></a>
@@ -24,15 +25,17 @@ li{margin:.2em 0}
 <p><img alt="Start Image" src="images/Screenshot_0.png" /></p>
 <p>A complete grid inventory for shooters, survival and extraction games: equipment slots on a paper doll, grids with items of any size, nested containers (backpacks, rigs, weapons with mods), loot crates and bodies, weight, quick slots, item use, drag and drop with live feedback, 3D item icons, saving and loading — and a full set of editor tools to configure all of it without writing code.</p>
 <p>Find the asset on Unity <a href="https://u3d.as/4e9u">Asset Store</a>.</p>
+<p>Add-ons: <a href="../InventorySystemEnhancedCrafting/README.md">Crafting</a> (<a href="https://u3d.as/4g2n">Asset Store</a>) · <a href="../InventorySystemEnhancedTrading/README.md">Trading</a> (<a href="https://u3d.as/4gbS">Asset Store</a>) · <a href="../InventorySystemEnhancedNetwork/README.md">Network</a> (<a href="https://u3d.as/4gc2">Asset Store</a>).</p>
+<p>Try it first: <a href="https://drive.google.com/file/d/1dj9RIhgFFqJsiuWYELHAooAARBU4WqGz/view?usp=drive_link">PC demo build</a> · discussion on the <a href="https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877">Unity forum</a>.</p>
 <blockquote>
-<p>Requires the <strong>C.O.R.E. Game Developer's Toolkit 1.1.0 or newer</strong> — a separate asset that is <strong>not included</strong> in this package. Import it first, then the inventory. The Setup Wizard checks everything the plugin needs and fixes most of it with one click.</p>
+<p>Requires the <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a> 1.1.0 or newer</strong> — a separate asset that is <strong>not included</strong> in this package. Import it first, then the inventory. The Setup Wizard checks everything the plugin needs and fixes most of it with one click.</p>
 </blockquote>
 <p><a href="https://www.youtube.com/@voochannel7151"><img alt="YouTube" src="https://img.shields.io/badge/Watch_Video-YouTube-%23FF0000.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=white" /></a></p>
 <h1>About</h1>
 <hr />
 <p><img alt="Start Image" src="images/CoverImage_1950x1300.png" /></p>
 <p><strong>About:</strong></p>
-<p>Inventory System Enhanced is a data-driven inventory. Items are described in json configs and composed of independent <em>features</em> (stack, weight, durability, consumable, container, equippable, stats…). Containers are grids or single slots and nest to any depth. Every change — move, rotate, equip, split, merge, use, drop, pick up — is a validated <em>operation</em> with a clear refusal reason, which keeps the inventory consistent, savable and ready for multiplayer. The UI, the demo player and the editor tools are built on top of that core and never bypass it.</p>
+<p>Inventory System Enhanced is a data-driven inventory. Items are described in json configs and composed of independent <em>features</em> (stack, weight, durability, consumable, container, equippable, stats…). Containers are grids or single slots and nest to any depth. Every change — move, rotate, equip, split, merge, use, drop, pick up — is a validated <em>operation</em> with a clear refusal reason, which keeps the inventory consistent, savable and ready for multiplayer (the <a href="../InventorySystemEnhancedNetwork/README.md">Network</a> add-on does exactly that). The UI, the demo player and the editor tools are built on top of that core and never bypass it.</p>
 <p><strong>Features:</strong></p>
 <p><em>Items and containers</em></p>
 <ul>
@@ -68,7 +71,7 @@ li{margin:.2em 0}
 </ul>
 <p><em>Saving and architecture</em></p>
 <ul>
-<li>Saving and loading through the C.O.R.E. save system: versioned format, migrations, aliases for renamed items and layouts; items of a removed package are kept, nothing is lost</li>
+<li>Saving and loading through the <a href="https://u3d.as/3ua7">C.O.R.E.</a> save system: versioned format, migrations, aliases for renamed items and layouts; items of a removed package are kept, nothing is lost</li>
 <li>Multiple characters per registry, several inventories per owner, owners that come and go with the scene</li>
 <li>Clean architecture: the core has no UI and no scene references (compiler-enforced); your game extends it through registries, rules and interfaces — never by editing the base</li>
 <li>Json configs with <em>fragments</em>: mods and packages add to a config without editing it</li>
@@ -82,16 +85,16 @@ li{margin:.2em 0}
 <p><img alt="Start Image" src="images/Screenshot_6.png" /></p>
 <h1>Editor tools</h1>
 <hr />
-<p>Every window opens from <strong>Tools › Inventory</strong>. The windows are built on the C.O.R.E. Editor Kit, share one language setting and open the manual at the right chapter with their <strong>?</strong> button.</p>
+<p>Every window opens from <strong>Tools › Inventory</strong>. The windows are built on the <a href="https://u3d.as/3ua7">C.O.R.E.</a> Editor Kit, share one language setting and open the manual at the right chapter with their <strong>?</strong> button.</p>
 <h2>Welcome</h2>
 <p><img alt="Start Image" src="images/Editor_Welcome.png" /></p>
-<p>The front door: what the package is, the installed version, the changelog, and the expansion packages that plug into it.</p>
+<p>The front door: what the package is, the installed version, the changelog, and the <a href="#expansion-packages">expansion packages</a> that plug into it.</p>
 <h2>Config Editor</h2>
 <p><img alt="Start Image" src="images/Editor_ConfigEditor.png" /></p>
 <p>Edits every inventory config — items, layouts, loot tables, item actions, filters, sounds, settings — as a form instead of raw json. Enum values, localization keys and references to other configs are offered as lists and checked as you type; a <em>Problems</em> page lists everything broken; <em>Rename</em> rewrites every reference. Edits of installed packages and config fragments are merged the way the game merges them and written back to the file that owns the value. Diff and Revert before you save.</p>
 <h2>Setup Wizard</h2>
 <p><img alt="Start Image" src="images/Editor_SetupWizard.png" /></p>
-<p>Checks what the project still needs — the installed C.O.R.E. version and API, scripting backend, stripping, scenes in Build Settings, resource settings, bundles, item models, icons — and fixes most of it with one click. Opens by itself when something blocking is found.</p>
+<p>Checks what the project still needs — the installed <a href="https://u3d.as/3ua7">C.O.R.E.</a> version and API, scripting backend, stripping, scenes in Build Settings, resource settings, bundles, the icon studio layer, the render pipeline, item models, icons — and fixes most of it with one click. Opens by itself when something blocking is found.</p>
 <h2>New Item</h2>
 <p><img alt="Start Image" src="images/Editor_NewItem.png" /></p>
 <p>Creates an item step by step: id, visual, size, features, texts; a live json preview of the future entry is shown while you fill the steps. The result lands in the Config Editor as an unsaved edit.</p>
@@ -107,13 +110,14 @@ li{margin:.2em 0}
 <h1>Demo</h1>
 <hr />
 <p>The package includes a playable demo scene (<code>Demo/InventoryDemo.unity</code>) with a first/third-person player, a stash, loot crates (armory, canteen, heavy cache, locked vault), enemy bodies with loot, items on the ground and a camp with a teleport anchor. Every exhibit has a sign explaining what to try. <code>Tab</code> opens the inventory. The whole demo lives in one folder and can be deleted without breaking the plugin.</p>
-<h1>Expansion packages (planned)</h1>
+<p>Try the demo without Unity: <a href="https://drive.google.com/file/d/1dj9RIhgFFqJsiuWYELHAooAARBU4WqGz/view?usp=drive_link">PC demo build</a>.</p>
+<h1>Expansion packages</h1>
 <hr />
-<p>Expansion packages are in development and will be released soon as separate Asset Store packages. Each one plugs into the base without editing it:</p>
+<p>Expansion packages are separate Asset Store assets, each with its own documentation. Each one plugs into the base without editing it, and they work together:</p>
 <ul>
-<li><strong>Crafting</strong> — hideout-style stations, recipes, crafts that run on game time, blueprints and learned recipes</li>
-<li><strong>Trading</strong> — traders with their own stock, buy and sell for money, offers that run out and restock</li>
-<li><strong>Network</strong> — server-authoritative multiplayer: the server runs every operation, clients predict and correct themselves</li>
+<li><strong>Crafting</strong> — hideout-style stations, recipes, crafts that run on game time, blueprints and learned recipes. <a href="../InventorySystemEnhancedCrafting/README.md">Documentation</a> · <a href="https://u3d.as/4g2n">Asset Store</a></li>
+<li><strong>Trading</strong> — traders with their own stock, buy and sell for money, offers that run out and restock. <a href="../InventorySystemEnhancedTrading/README.md">Documentation</a> · <a href="https://u3d.as/4gbS">Asset Store</a></li>
+<li><strong>Network</strong> — server-authoritative multiplayer: the server runs every operation, clients predict and correct themselves. <a href="../InventorySystemEnhancedNetwork/README.md">Documentation</a> · <a href="https://u3d.as/4gc2">Asset Store</a></li>
 </ul>
 <h1>Compatibility</h1>
 <hr />
@@ -126,7 +130,7 @@ Compatible with the following versions of <strong>Unity</strong>:
 <p>Not Supported render-pipelines:
 - <img alt="Unity" src="https://img.shields.io/badge/HDRP-000.svg" /></p>
 <p>Requires:
-- <strong>C.O.R.E. Game Developer's Toolkit 1.1.0+</strong> (not included)
+- <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a> 1.1.0+</strong> (not included)
 - Scripting Backend <strong>Mono</strong>, Api Compatibility Level <strong>.NET Standard 2.1</strong> or newer, Managed Stripping <strong>Disabled</strong>
 - Active Input Handling <strong>Input System</strong> (or <em>Both</em>)</p>
 <h1>Platform</h1>
@@ -135,9 +139,9 @@ Compatible with the following versions of <strong>Unity</strong>:
 <h1>Before Run</h1>
 <hr />
 <ol>
-<li>Import the <strong>C.O.R.E. Game Developer's Toolkit</strong> (1.1.0 or newer) into the project.</li>
+<li>Import the <strong><a href="https://u3d.as/3ua7">C.O.R.E. Game Developer's Toolkit</a></strong> (1.1.0 or newer) into the project.</li>
 <li>Import <strong>Inventory System Enhanced</strong>.</li>
-<li>Open <strong>Tools › Inventory › Setup Wizard</strong> and let it fix what it finds (scripting backend, stripping, scenes, resources, bundles).</li>
+<li>Open <strong>Tools › Inventory › Setup Wizard</strong> and let it fix what it finds (scripting backend, stripping, scenes, resources, bundles, the <code>InventoryIcons</code> layer — Tags and Layers do not come with a package — and, under URP, the materials).</li>
 <li>Open <code>Demo/InventoryDemo.unity</code> and press Play. <code>Tab</code> or <code>I</code> opens the inventory, <code>E</code> interacts, <code>V</code> switches the camera, <code>1–0</code> are the quick slots; inside the inventory <code>R</code> rotates, <code>F</code> uses, <code>X</code> drops, <code>Ctrl</code>+drag splits, <code>Ctrl</code>+click transfers, <code>Alt</code>+click equips.</li>
 </ol>
 <p>To put the inventory into your own scene, follow the <strong>Scene wiring</strong> chapter of the Manual (<strong>Tools › Inventory › Manual</strong>).</p>
@@ -145,7 +149,7 @@ Compatible with the following versions of <strong>Unity</strong>:
 <hr />
 <p>The plugin is made for the <strong>Built-in</strong> render pipeline. The inventory itself (grids, slots, drag and drop, windows, saving) is pure UI and works in <strong>URP</strong> as is; three things need a hand:</p>
 <ol>
-<li><strong>Materials.</strong> The item models and the demo level use the Standard shader. Convert them once: <strong>Window › Rendering › Render Pipeline Converter</strong>, tick <em>Material Upgrade</em>, <em>Initialize And Convert</em>. Pink models mean this step was skipped.</li>
+<li><strong>Materials.</strong> The item models and the demo level use the Standard shader. With the URP asset set in Graphics settings, open <strong>Tools › Inventory › Setup Wizard</strong> and press <strong>Fix</strong> on <em>Render pipeline</em>: every material of the plugin and its packages is converted to URP Lit in one click (your own materials are not touched). Pink models mean this step was skipped. Materials the plugin builds at runtime pick URP Lit by themselves.</li>
 <li><strong>Item icons.</strong> The runtime icon renderer (icons drawn from the 3D models with their mods) uses the Built-in camera path. Switch it off in <code>Resources/Configs/inventory.json</code> — <code>"IconRendering": { "Enabled": false }</code> (or in <strong>Config Editor › Inventory settings › Icon Rendering</strong>). The plugin falls back to the baked icon sprites shipped for every item (<code>Bundles/Sprites/Items</code>). For your own items, bake their icons in a Built-in project with <strong>Settings › Game settings › Bake icons</strong> or draw them by hand as <code>ItemIcon_{Visual}_{Size}.png</code>.</li>
 <li><strong>World blur.</strong> The blurred backdrop behind the open inventory renders the scene cameras through a Built-in shader. If it shows black, disable the <code>UiWorldBlur</code> component on the inventory canvas prefab — the screen keeps its dim.</li>
 </ol>
@@ -154,6 +158,7 @@ Compatible with the following versions of <strong>Unity</strong>:
 <hr />
 <p><a href="https://www.facebook.com/profile.php?id=100004418195249"><img alt="Facebook" src="https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&amp;logo=Facebook&amp;logoColor=white" /></a> <a href="https://www.instagram.com/sam.eroch/"><img alt="Instagram" src="https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&amp;logo=Instagram&amp;logoColor=white" /></a> <a href="https://www.linkedin.com/in/sam-erochin-927a629b/"><img alt="LinkedIn" src="https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a> <a href="https://x.com/VooChannel"><img alt="X" src="https://img.shields.io/badge/X-%23000000.svg?style=for-the-badge&amp;logo=X&amp;logoColor=white" /></a> <a href="https://www.youtube.com/@voochannel7151"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&amp;logo=YouTube&amp;logoColor=white" /></a> <a href="https://discord.gg/d8Q7VEYk"><img alt="Discord" src="https://img.shields.io/badge/Discord-%23FF0000.svg?style=for-the-badge&amp;logo=Discord&amp;logoColor=white" /></a></p>
 <p>E-mail: choco.16mail@mail.ru
+Forum: <a href="https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877">Unity Discussions</a>
 My other <a href="https://assetstore.unity.com/publishers/18484">ASSETS</a></p>
 <h1>Bug-reports</h1>
 <hr />

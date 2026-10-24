@@ -21,6 +21,10 @@ A complete grid inventory for shooters, survival and extraction games: equipment
 
 Find the asset on Unity [Asset Store](https://u3d.as/4e9u).
 
+Add-ons: [Crafting](../InventorySystemEnhancedCrafting/README.md) ([Asset Store](https://u3d.as/4g2n)) · [Trading](../InventorySystemEnhancedTrading/README.md) ([Asset Store](https://u3d.as/4gbS)) · [Network](../InventorySystemEnhancedNetwork/README.md) ([Asset Store](https://u3d.as/4gc2)).
+
+Try it first: [PC demo build](https://drive.google.com/file/d/1dj9RIhgFFqJsiuWYELHAooAARBU4WqGz/view?usp=drive_link) · discussion on the [Unity forum](https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877).
+
 > Requires the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0 or newer** — a separate asset that is **not included** in this package. Import it first, then the inventory. The Setup Wizard checks everything the plugin needs and fixes most of it with one click.
 
 [![YouTube](https://img.shields.io/badge/Watch_Video-YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white)](https://www.youtube.com/@voochannel7151)
@@ -33,7 +37,7 @@ ___
 
 **About:**
 
-Inventory System Enhanced is a data-driven inventory. Items are described in json configs and composed of independent *features* (stack, weight, durability, consumable, container, equippable, stats…). Containers are grids or single slots and nest to any depth. Every change — move, rotate, equip, split, merge, use, drop, pick up — is a validated *operation* with a clear refusal reason, which keeps the inventory consistent, savable and ready for multiplayer. The UI, the demo player and the editor tools are built on top of that core and never bypass it.
+Inventory System Enhanced is a data-driven inventory. Items are described in json configs and composed of independent *features* (stack, weight, durability, consumable, container, equippable, stats…). Containers are grids or single slots and nest to any depth. Every change — move, rotate, equip, split, merge, use, drop, pick up — is a validated *operation* with a clear refusal reason, which keeps the inventory consistent, savable and ready for multiplayer (the [Network](../InventorySystemEnhancedNetwork/README.md) add-on does exactly that). The UI, the demo player and the editor tools are built on top of that core and never bypass it.
 
 **Features:**
 
@@ -99,7 +103,7 @@ Every window opens from **Tools › Inventory**. The windows are built on the [C
 
 ![Start Image](images/Editor_Welcome.png)
 
-The front door: what the package is, the installed version, the changelog, and the expansion packages that plug into it.
+The front door: what the package is, the installed version, the changelog, and the [expansion packages](#expansion-packages) that plug into it.
 
 ## Config Editor
 
@@ -111,7 +115,7 @@ Edits every inventory config — items, layouts, loot tables, item actions, filt
 
 ![Start Image](images/Editor_SetupWizard.png)
 
-Checks what the project still needs — the installed [C.O.R.E.](https://u3d.as/3ua7) version and API, scripting backend, stripping, scenes in Build Settings, resource settings, bundles, item models, icons — and fixes most of it with one click. Opens by itself when something blocking is found.
+Checks what the project still needs — the installed [C.O.R.E.](https://u3d.as/3ua7) version and API, scripting backend, stripping, scenes in Build Settings, resource settings, bundles, the icon studio layer, the render pipeline, item models, icons — and fixes most of it with one click. Opens by itself when something blocking is found.
 
 ## New Item
 
@@ -143,15 +147,17 @@ ___
 
 The package includes a playable demo scene (`Demo/InventoryDemo.unity`) with a first/third-person player, a stash, loot crates (armory, canteen, heavy cache, locked vault), enemy bodies with loot, items on the ground and a camp with a teleport anchor. Every exhibit has a sign explaining what to try. `Tab` opens the inventory. The whole demo lives in one folder and can be deleted without breaking the plugin.
 
-# Expansion packages (planned)
+Try the demo without Unity: [PC demo build](https://drive.google.com/file/d/1dj9RIhgFFqJsiuWYELHAooAARBU4WqGz/view?usp=drive_link).
+
+# Expansion packages
 
 ___
 
-Expansion packages are in development and will be released soon as separate Asset Store packages. Each one plugs into the base without editing it:
+Expansion packages are separate Asset Store assets, each with its own documentation. Each one plugs into the base without editing it, and they work together:
 
-- **Crafting** — hideout-style stations, recipes, crafts that run on game time, blueprints and learned recipes
-- **Trading** — traders with their own stock, buy and sell for money, offers that run out and restock
-- **Network** — server-authoritative multiplayer: the server runs every operation, clients predict and correct themselves
+- **Crafting** — hideout-style stations, recipes, crafts that run on game time, blueprints and learned recipes. [Documentation](../InventorySystemEnhancedCrafting/README.md) · [Asset Store](https://u3d.as/4g2n)
+- **Trading** — traders with their own stock, buy and sell for money, offers that run out and restock. [Documentation](../InventorySystemEnhancedTrading/README.md) · [Asset Store](https://u3d.as/4gbS)
+- **Network** — server-authoritative multiplayer: the server runs every operation, clients predict and correct themselves. [Documentation](../InventorySystemEnhancedNetwork/README.md) · [Asset Store](https://u3d.as/4gc2)
 
 # Compatibility
 
@@ -185,7 +191,7 @@ ___
 
 1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.1.0 or newer) into the project.
 2. Import **Inventory System Enhanced**.
-3. Open **Tools › Inventory › Setup Wizard** and let it fix what it finds (scripting backend, stripping, scenes, resources, bundles).
+3. Open **Tools › Inventory › Setup Wizard** and let it fix what it finds (scripting backend, stripping, scenes, resources, bundles, the `InventoryIcons` layer — Tags and Layers do not come with a package — and, under URP, the materials).
 4. Open `Demo/InventoryDemo.unity` and press Play. `Tab` or `I` opens the inventory, `E` interacts, `V` switches the camera, `1–0` are the quick slots; inside the inventory `R` rotates, `F` uses, `X` drops, `Ctrl`+drag splits, `Ctrl`+click transfers, `Alt`+click equips.
 
 To put the inventory into your own scene, follow the **Scene wiring** chapter of the Manual (**Tools › Inventory › Manual**).
@@ -196,7 +202,7 @@ ___
 
 The plugin is made for the **Built-in** render pipeline. The inventory itself (grids, slots, drag and drop, windows, saving) is pure UI and works in **URP** as is; three things need a hand:
 
-1. **Materials.** The item models and the demo level use the Standard shader. Convert them once: **Window › Rendering › Render Pipeline Converter**, tick *Material Upgrade*, *Initialize And Convert*. Pink models mean this step was skipped.
+1. **Materials.** The item models and the demo level use the Standard shader. With the URP asset set in Graphics settings, open **Tools › Inventory › Setup Wizard** and press **Fix** on *Render pipeline*: every material of the plugin and its packages is converted to URP Lit in one click (your own materials are not touched). Pink models mean this step was skipped. Materials the plugin builds at runtime pick URP Lit by themselves.
 2. **Item icons.** The runtime icon renderer (icons drawn from the 3D models with their mods) uses the Built-in camera path. Switch it off in `Resources/Configs/inventory.json` — `"IconRendering": { "Enabled": false }` (or in **Config Editor › Inventory settings › Icon Rendering**). The plugin falls back to the baked icon sprites shipped for every item (`Bundles/Sprites/Items`). For your own items, bake their icons in a Built-in project with **Settings › Game settings › Bake icons** or draw them by hand as `ItemIcon_{Visual}_{Size}.png`.
 3. **World blur.** The blurred backdrop behind the open inventory renders the scene cameras through a Built-in shader. If it shows black, disable the `UiWorldBlur` component on the inventory canvas prefab — the screen keeps its dim.
 
@@ -209,6 +215,7 @@ ___
 [![Facebook](https://img.shields.io/badge/Facebook-%231877F2.svg?style=for-the-badge&logo=Facebook&logoColor=white)](https://www.facebook.com/profile.php?id=100004418195249) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=Instagram&logoColor=white)](https://www.instagram.com/sam.eroch/) [![LinkedIn](https://img.shields.io/badge/linkedin-%230077B5.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/sam-erochin-927a629b/) [![X](https://img.shields.io/badge/X-%23000000.svg?style=for-the-badge&logo=X&logoColor=white)](https://x.com/VooChannel) [![YouTube](https://img.shields.io/badge/YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white)](https://www.youtube.com/@voochannel7151) [![Discord](https://img.shields.io/badge/Discord-%23FF0000.svg?style=for-the-badge&logo=Discord&logoColor=white)](https://discord.gg/d8Q7VEYk)
 
 E-mail: choco.16mail@mail.ru
+Forum: [Unity Discussions](https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877)
 My other [ASSETS](https://assetstore.unity.com/publishers/18484)
 
 # Bug-reports
