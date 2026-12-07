@@ -13,7 +13,7 @@ ___
 
 ___
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.0-blue.svg?style=for-the-badge)
 
 ![Start Image](images/Screenshot_0.png)
 
@@ -21,11 +21,11 @@ A complete grid inventory for shooters, survival and extraction games: equipment
 
 Find the asset on Unity [Asset Store](https://u3d.as/4e9u).
 
-Add-ons: [Crafting](../InventorySystemEnhancedCrafting/README.md) ([Asset Store](https://u3d.as/4g2n)) · [Trading](../InventorySystemEnhancedTrading/README.md) ([Asset Store](https://u3d.as/4gbS)) · [Network](../InventorySystemEnhancedNetwork/README.md) ([Asset Store](https://u3d.as/4gc2)).
+Add-ons: [Crafting](../InventorySystemEnhancedCrafting/README.md) ([Asset Store](https://u3d.as/4g2n)) · [Trading](../InventorySystemEnhancedTrading/README.md) ([Asset Store](https://u3d.as/4gbS)) · [Network](../InventorySystemEnhancedNetwork/README.md) ([Asset Store](https://u3d.as/4gc2)) · [Modding](../InventorySystemEnhancedModding/README.md).
 
 Try it first: [PC demo build](https://drive.google.com/file/d/1dj9RIhgFFqJsiuWYELHAooAARBU4WqGz/view?usp=drive_link) · discussion on the [Unity forum](https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877).
 
-> Requires the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0 or newer** — a separate asset that is **not included** in this package. Import it first, then the inventory. The Setup Wizard checks everything the plugin needs and fixes most of it with one click.
+> Requires the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8 or newer** — a separate asset that is **not included** in this package. Import it first, then the inventory. The Setup Wizard checks everything the plugin needs and fixes most of it with one click.
 
 [![YouTube](https://img.shields.io/badge/Watch_Video-YouTube-%23FF0000.svg?style=for-the-badge&logo=YouTube&logoColor=white)](https://www.youtube.com/@voochannel7151)
 
@@ -158,6 +158,7 @@ Expansion packages are separate Asset Store assets, each with its own documentat
 - **Crafting** — hideout-style stations, recipes, crafts that run on game time, blueprints and learned recipes. [Documentation](../InventorySystemEnhancedCrafting/README.md) · [Asset Store](https://u3d.as/4g2n)
 - **Trading** — traders with their own stock, buy and sell for money, offers that run out and restock. [Documentation](../InventorySystemEnhancedTrading/README.md) · [Asset Store](https://u3d.as/4gbS)
 - **Network** — server-authoritative multiplayer: the server runs every operation, clients predict and correct themselves. [Documentation](../InventorySystemEnhancedNetwork/README.md) · [Asset Store](https://u3d.as/4gc2)
+- **Modding** — parts on the mounts of items and units, parts on parts, the stats of a build, presets. [Documentation](../InventorySystemEnhancedModding/README.md)
 
 # Compatibility
 
@@ -175,7 +176,7 @@ Not Supported render-pipelines:
 - ![Unity](https://img.shields.io/badge/HDRP-000.svg)
 
 Requires:
-- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0+** (not included)
+- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8+** (not included)
 - Scripting Backend **Mono**, Api Compatibility Level **.NET Standard 2.1** or newer, Managed Stripping **Disabled**
 - Active Input Handling **Input System** (or *Both*)
 
@@ -189,7 +190,7 @@ ___
 
 ___
 
-1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.1.0 or newer) into the project.
+1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.4.8 or newer) into the project.
 2. Import **Inventory System Enhanced**.
 3. Open **Tools › Inventory › Setup Wizard** and let it fix what it finds (scripting backend, stripping, scenes, resources, bundles, the `InventoryIcons` layer — Tags and Layers do not come with a package — and, under URP, the materials).
 4. Open `Demo/InventoryDemo.unity` and press Play. `Tab` or `I` opens the inventory, `E` interacts, `V` switches the camera, `1–0` are the quick slots; inside the inventory `R` rotates, `F` uses, `X` drops, `Ctrl`+drag splits, `Ctrl`+click transfers, `Alt`+click equips.
@@ -256,6 +257,19 @@ If you find you are in accordance with these conditions, please get in touch on 
 # Updates
 
 ___
+
+**1.1.0**
+- Requires C.O.R.E. 1.4.8 or newer (1.0 needed 1.3.90): update C.O.R.E. first, then import this version. The plugin no longer refers to GameToolkit Localization, the In-game Debug Console shim or C.O.R.E.'s old audio API. The manual chapter *Upgrading from 1.0 to 1.1* walks through it.
+- New operation `ChangeDurability` (server-only) wears an item down or repairs it through the executor, so the change replicates; `DestroyWhenBroken` destroys an item at 0 durability.
+- New item flag `Unique`: every item of the kind keeps its own state and never joins another stack.
+- Every operation that moves, spends or creates an item now reports it (`IItemMovingOperation`, `IItemCreatingOperation`), so a rule guarding a vault, a stock or a mount no longer has to list operation types and nothing slips past it. The drag preview asks the same rules the executor does.
+- Batches, restore, type scan and event listeners are safe against code that throws: a failing operation or listener is logged and the others still run.
+- Enter Play Mode without a domain reload is supported: the play-session statics are cleared in one place, `InventoryStatics.Reset()`.
+- New `IInventoryStartupSave` hands the inventory a save the game keeps outside C.O.R.E.'s location data.
+- Performance: fewer allocations in unit operations, item and character previews and the icon studio.
+- Welcome window: a review card, and the editor no longer opens the window at start for an unreleased changelog.
+- Manual: a *How-to* group (first item in 10 minutes, adding the inventory to an existing game, an item with a 3D model, a loot crate, a backpack with two grids, removing an add-on without losing saves) and the chapters *Upgrading from 1.0 to 1.1*, *Choose a workflow*, *Renaming and restructuring safely*, *Terminology*, *Troubleshooting* and *Removing the plugin or the demo*, in English and Russian.
+- Fixes: resizing and unbinding of embedded inventory panels, weight limits past 2.1 billion units, config picker suggestions for json fields in any case, newer Unity 6 (uGUI 2.6) layout API, a fallback character slot's silhouette, theme copy for the game.
 
 **1.0.0**
 First release

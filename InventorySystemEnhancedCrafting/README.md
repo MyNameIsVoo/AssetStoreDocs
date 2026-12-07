@@ -13,7 +13,7 @@ ___
 
 ___
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.0-blue.svg?style=for-the-badge)
 
 ![Start Image](images/Screenshot_0.png)
 
@@ -21,7 +21,7 @@ Crafting for any game built on [Inventory System Enhanced](https://u3d.as/4e9u):
 
 Find the asset on Unity [Asset Store](https://u3d.as/4g2n).
 
-> Requires **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0 or newer** and the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0 or newer** — separate assets that are **not included** in this package. Import them first, then the add-on. The Setup Wizard checks everything the add-on needs and fixes most of it with one click.
+> Requires **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0 or newer** and the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8 or newer** — separate assets that are **not included** in this package. Import them first, then the add-on. The Setup Wizard checks everything the add-on needs and fixes most of it with one click.
 
 Discussion on the [Unity forum](https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877) · documentation of the base: [Inventory System Enhanced](../InventorySystemEnhanced/README.md).
 
@@ -159,6 +159,7 @@ The add-on works together with every other Inventory System Enhanced add-on. Wit
 - [Inventory System Enhanced](../InventorySystemEnhanced/README.md) — the base, on the [Asset Store](https://u3d.as/4e9u)
 - [Inventory System Enhanced — Network](../InventorySystemEnhancedNetwork/README.md) on the [Asset Store](https://u3d.as/4gc2)
 - [Inventory System Enhanced — Trading](../InventorySystemEnhancedTrading/README.md) on the [Asset Store](https://u3d.as/4gbS)
+- [Inventory System Enhanced — Modding](../InventorySystemEnhancedModding/README.md)
 
 # Compatibility
 
@@ -177,7 +178,7 @@ Not Supported render-pipelines:
 
 Requires:
 - **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0+** (not included)
-- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0+** (not included)
+- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8+** (not included)
 - Scripting Backend **Mono**, Api Compatibility Level **.NET Standard 2.1** or newer, Managed Stripping **Disabled**
 
 Unity packages: **uGUI** with **TextMesh Pro**; **Test Framework** for the tests.
@@ -198,7 +199,7 @@ PC only. The Mono backend and disabled stripping, as C.O.R.E. requires, rule out
 
 ___
 
-1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.1.0 or newer) and **[Inventory System Enhanced](https://u3d.as/4e9u)** (1.1.0 or newer) into a Unity 6 project.
+1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.4.8 or newer) and **[Inventory System Enhanced](https://u3d.as/4e9u)** (1.1.0 or newer) into a Unity 6 project.
 2. Import **Inventory System Enhanced — Crafting**.
 3. Open **Tools › Inventory › Setup Wizard** and let it fix what it finds.
 4. Open `Crafting/Demo/CraftingDemo.unity` and press Play. Walk to a station and hold `E`.
@@ -239,6 +240,17 @@ The refund policy is the same as for the base asset: see [Refund policy](../Inve
 # Updates
 
 ___
+
+**1.1.0**
+- Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer.
+- Recipe window: type the number of crafts or press *Max*; a job of several crafts shows its progress as `2/3`.
+- Fuel burns once per station, not once per running job; a fuel station that left the scene no longer crafts for free.
+- Salvage recipes made from a `Salvage` block appear again, and a salvage is never made where taking a craft apart would pay out more than the craft cost.
+- The station rule asks every operation what it moves, so no base operation can pull a tool a running craft holds. A tool is never the item an input spends; a missing item in an input, tool or upgrade cost refuses the craft instead of being skipped.
+- Cancel refunds exactly what the job took, rounded down. At a shared station only whoever started a job can stop it (`crafting.NotYourJob`).
+- Examining a kind from a recipe is timed on the authority: a client can no longer skip the wait (`crafting.ExamineNotDone`).
+- Game code that throws no longer breaks crafting (output handlers, service events, progress listeners), and one bad value in the save no longer loses the whole crafting block.
+- Config Editor, New Recipe wizard and the shipped tests cover more; the manual describes the operations and hooks added in 1.1.0.
 
 **1.0.0**
 First release

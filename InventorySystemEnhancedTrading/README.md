@@ -13,7 +13,7 @@ ___
 
 ___
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.0-blue.svg?style=for-the-badge)
 
 ![Start Image](images/Screenshot_0.png)
 
@@ -21,7 +21,7 @@ Traders for any game built on [Inventory System Enhanced](https://u3d.as/4e9u): 
 
 Find the asset on Unity [Asset Store](https://u3d.as/4gbS).
 
-> Requires **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0 or newer** and the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0 or newer** — separate assets that are **not included** in this package. Import them first, then the add-on. The Setup Wizard checks everything the add-on needs and fixes most of it with one click.
+> Requires **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0 or newer** and the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8 or newer** — separate assets that are **not included** in this package. Import them first, then the add-on. The Setup Wizard checks everything the add-on needs and fixes most of it with one click.
 
 Discussion on the [Unity forum](https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877) · documentation of the base: [Inventory System Enhanced](../InventorySystemEnhanced/README.md).
 
@@ -173,6 +173,7 @@ The add-on works together with every other Inventory System Enhanced add-on. Wit
 - [Inventory System Enhanced](../InventorySystemEnhanced/README.md) — the base, on the [Asset Store](https://u3d.as/4e9u)
 - [Inventory System Enhanced — Crafting](../InventorySystemEnhancedCrafting/README.md) on the [Asset Store](https://u3d.as/4g2n)
 - [Inventory System Enhanced — Network](../InventorySystemEnhancedNetwork/README.md) on the [Asset Store](https://u3d.as/4gc2)
+- [Inventory System Enhanced — Modding](../InventorySystemEnhancedModding/README.md)
 
 # Compatibility
 
@@ -191,7 +192,7 @@ Not Supported render-pipelines:
 
 Requires:
 - **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0+** (not included)
-- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0+** (not included)
+- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8+** (not included)
 - Scripting Backend **Mono**, Api Compatibility Level **.NET Standard 2.1** or newer, Managed Stripping **Disabled**
 
 Unity packages:
@@ -212,7 +213,7 @@ PC only. The Mono backend and disabled stripping, as C.O.R.E. requires, rule out
 
 ___
 
-1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.1.0 or newer) and **[Inventory System Enhanced](https://u3d.as/4e9u)** (1.1.0 or newer) into a Unity 6 project, then import **Inventory System Enhanced — Trading**.
+1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.4.8 or newer) and **[Inventory System Enhanced](https://u3d.as/4e9u)** (1.1.0 or newer) into a Unity 6 project, then import **Inventory System Enhanced — Trading**.
 2. Open **Tools › Inventory › Setup Wizard** and let it fix what it finds.
 3. Open `Trading/Demo/TradingDemo.unity` and press Play. Walk up to a trader and press `E`; `Tab` opens the inventory.
 4. Make your own trader with **Tools › Inventory › New Trader**, then check it in **Tools › Inventory › Trading Economy**.
@@ -252,6 +253,18 @@ The refund policy is the same as for the base asset: see [Refund policy](../Inve
 # Updates
 
 ___
+
+**1.1.0**
+- Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer.
+- New: traders can buy a container or weapon with its contents (`SellWithContents`), each item inside paid as if sold on its own.
+- New: prices that follow supply — a trader's optional `Supply` lowers what it pays for a kind with every full stack sold, never below a floor, and recovers with time.
+- Buy, Sell All, *Add junk* and exchanges tell the rules of other packages what they move, so a Modding mount or a Crafting output grid guards against trades as it does against a drag.
+- Prices are taken as written (no off-by-one rounding), a currency is always worth its rate, and a price that is no number closes the offer instead of selling for 1.
+- Barter: a line naming no item or less than one unit no longer makes an offer free; lines of the same kind are paid as their sum.
+- Reputation no longer grows from buying a currency; "do not sell" marks survive merges and are never paid out as barter.
+- Deliveries, carts and player exchange are safer: a failed delivery is retried at a set pace and redirected to its buyer, an unjoined exchange request lapses, and the trading state no longer grows with every seller that came and went.
+- One unreadable value in the trading save no longer drops the block.
+- Config Editor and New Trader wizard checks, a language switch that no longer closes trader panels, and more shipped tests.
 
 **1.0.0**
 First release

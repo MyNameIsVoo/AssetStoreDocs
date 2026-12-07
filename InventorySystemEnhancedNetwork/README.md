@@ -13,7 +13,7 @@ ___
 
 ___
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.0.0-blue.svg?style=for-the-badge)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.0-blue.svg?style=for-the-badge)
 
 ![Start Image](images/Screenshot_0.png)
 
@@ -21,7 +21,7 @@ Multiplayer for any game built on [Inventory System Enhanced](https://u3d.as/4e9
 
 Find the asset on Unity [Asset Store](https://u3d.as/4gc2).
 
-> Requires **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0 or newer** and the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0 or newer** — separate assets that are **not included** in this package. Import them first, then the add-on. The demo and the Netcode adapter need **Netcode for GameObjects** (a free Unity package).
+> Requires **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0 or newer** and the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8 or newer** — separate assets that are **not included** in this package. Import them first, then the add-on. The demo and the Netcode adapter need **Netcode for GameObjects** (a free Unity package).
 
 Discussion on the [Unity forum](https://discussions.unity.com/t/comming-soon-inventory-system-enhanced/1738877) · documentation of the base: [Inventory System Enhanced](../InventorySystemEnhanced/README.md).
 
@@ -182,6 +182,7 @@ The add-on works together with every other Inventory System Enhanced add-on. Ope
 - [Inventory System Enhanced](../InventorySystemEnhanced/README.md) — the base, on the [Asset Store](https://u3d.as/4e9u)
 - [Inventory System Enhanced — Crafting](../InventorySystemEnhancedCrafting/README.md) on the [Asset Store](https://u3d.as/4g2n)
 - [Inventory System Enhanced — Trading](../InventorySystemEnhancedTrading/README.md) on the [Asset Store](https://u3d.as/4gbS)
+- [Inventory System Enhanced — Modding](../InventorySystemEnhancedModding/README.md)
 
 # Compatibility
 
@@ -200,7 +201,7 @@ Not Supported render-pipelines:
 
 Requires:
 - **[Inventory System Enhanced](https://u3d.as/4e9u) 1.1.0+** (not included)
-- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.1.0+** (not included)
+- **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7) 1.4.8+** (not included)
 - Scripting Backend **Mono**, Api Compatibility Level **.NET Standard 2.1** or newer, Managed Stripping **Disabled**
 
 Unity packages:
@@ -233,7 +234,7 @@ PC only. The Mono backend and disabled stripping, as C.O.R.E. requires, rule out
 
 ___
 
-1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.1.0 or newer) and **[Inventory System Enhanced](https://u3d.as/4e9u)** (1.1.0 or newer) into a Unity 6 project.
+1. Import the **[C.O.R.E. Game Developer's Toolkit](https://u3d.as/3ua7)** (1.4.8 or newer) and **[Inventory System Enhanced](https://u3d.as/4e9u)** (1.1.0 or newer) into a Unity 6 project.
 2. Install **Netcode for GameObjects** and **Multiplayer Play Mode** from the Package Manager, then import **Inventory System Enhanced — Network**.
 3. Open **Tools › Inventory › Setup Wizard** and let it fix what it finds.
 4. Open `Network/Demo/InventoryNetworkDemo.unity`, open **Window › Multiplayer › Multiplayer Play Mode**, activate Player 2 and press Play.
@@ -275,6 +276,17 @@ The refund policy is the same as for the base asset: see [Refund policy](../Inve
 # Updates
 
 ___
+
+**1.1.0**
+- Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer. Protocol 14: every machine of a session must run this version.
+- Rate limit by cost: requests are charged tokens by what they make the server do; a connection that keeps sending what the server refuses is dropped unread. Violations now include out-of-order requests, server-only operations sent by a client and operations that throw on a client's data; `KickAfterViolations` defaults to 30.
+- Kicks, freezes, rate tokens and player groups follow the session, so a reconnect no longer escapes them.
+- Open inventories are capped per client (`network.TooManyViews`); a request that is too large is refused at once (`network.TooLarge`); a request the server does not settle is given up after `RequestTimeout` (`network.TimedOut`).
+- The wire reader is bounded in depth and size; adapters (Netcode for GameObjects, Fish-Net, Mirror) drop oversized client messages and raise every event listener by listener.
+- An operation that throws on the server no longer sends the full state to everyone, and a failing listener no longer turns a finished operation into an error.
+- Player profiles stay bound to their session, `FileProfileStore` keeps a `.bak` of the replaced version, and an operation naming another player's owner is refused (`network.NotYours`).
+- The client forgets every state of an earlier link on a new welcome, re-asks states it lost, and no longer applies a module state that throws as if it had applied.
+- `ChangeDurability` of the base is server-only on the network.
 
 **1.0.0**
 First release
