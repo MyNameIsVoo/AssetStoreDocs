@@ -191,4 +191,17 @@ The refund policy is the same as for the base asset: see [Refund policy](../Inve
 ___
 
 **1.1.0**
-First release. Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer.
+- Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer.
+- The mount rule asks every operation what it moves and creates instead of knowing operation types: a use that spends a mounted part, a merge that pours it away, or a grant or pickup into an empty mount now goes through the game's conditions, `Requires` and `Blocks` like a drag. Spending some units of a mounted stack is no longer refused as taking the part off.
+- Wear: a mounted part worn out to nothing is no longer refused as a detach — worn out, it is gone.
+- Conditions: `ModdingRequest.PartKind` names the kind of the part, also for a part granted straight into a mount. A condition that throws is logged and the change is refused with `modding.ConditionFailed`.
+- Config checks: a mount whose `Requires` lead back to itself, start parts that make their own kind again and a preset built for another host are reported at load and under *Problems* in the Config Editor.
+- Renamed item and layout ids are followed by part hosts, `modding_hosts.json` entries and start presets.
+- Events: a listener or part effect that throws no longer stops the others; a host destroyed with its parts raises no events for items that no longer exist, and part effects still end with their host.
+- Presets: the player's preset file is written safely (`.bak` kept, a broken file set aside as `.broken`, never overwritten); names lose rich-text tags and are cut to 48 characters; presets follow renamed hosts.
+- Modding window: a window that cannot open no longer stays registered, a host's window is found by its id (no second window after a load), and the 3D picture of a host is redrawn after every operation.
+- Setup Wizard: a new optional check finds units that are modding hosts but have no Persistent Key.
+- Builds: putting a part into a mount of a part that stands for its start parts keeps its other start parts, so a compared candidate shows correct stats.
+
+**1.0.0**
+First release
