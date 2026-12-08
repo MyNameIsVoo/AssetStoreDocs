@@ -243,6 +243,7 @@ ___
 
 **1.1.0**
 - Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer.
+- Texts: the README, the manual and the bundled AI skill describe the add-on in genre words; they no longer name another game.
 - Recipe window: type the number of crafts or press *Max*; a job of several crafts shows its progress as `2/3`.
 - Fuel burns once per station, not once per running job; a fuel station that left the scene no longer crafts for free.
 - Salvage recipes made from a `Salvage` block appear again, and a salvage is never made where taking a craft apart would pay out more than the craft cost.

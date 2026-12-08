@@ -13,7 +13,7 @@ ___
 
 ___
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.0-blue.svg?style=for-the-badge)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.1-blue.svg?style=for-the-badge)
 
 ![Start Image](images/Screenshot_0.png)
 
@@ -257,6 +257,11 @@ If you find you are in accordance with these conditions, please get in touch on 
 # Updates
 
 ___
+
+**1.1.1**
+- Art: the medical items (bandage, car first aid kit, IFAK, medicine case) carry a green first-aid cross instead of a red one, in their models and icons. New palette material `Pal_Green`.
+- Manual: the *Demo scene* chapter names the Trading add-on's demo traders by their new names (Armorer, Medic).
+- Texts: the manual, the editor windows and the bundled AI skill describe the plugin in genre words; they no longer name another game.
 
 **1.1.0**
 - Requires C.O.R.E. 1.4.8 or newer (1.0 needed 1.3.90): update C.O.R.E. first, then import this version. The plugin no longer refers to GameToolkit Localization, the In-game Debug Console shim or C.O.R.E.'s old audio API. The manual chapter *Upgrading from 1.0 to 1.1* walks through it.

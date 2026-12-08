@@ -256,6 +256,8 @@ ___
 
 **1.1.0**
 - Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer.
+- Demo traders renamed: Armorer, Medic, Contractor and Smuggler (ids `armorer`, `medic`, `contractor`, `smuggler`). Saved stock and reputation of the old ids are not carried over.
+- Texts: the README, the manual and the bundled AI skill describe the add-on in genre words; they no longer name another game.
 - New: traders can buy a container or weapon with its contents (`SellWithContents`), each item inside paid as if sold on its own.
 - New: prices that follow supply — a trader's optional `Supply` lowers what it pays for a kind with every full stack sold, never below a floor, and recovers with time.
 - Buy, Sell All, *Add junk* and exchanges tell the rules of other packages what they move, so a Modding mount or a Crafting output grid guards against trades as it does against a drag.

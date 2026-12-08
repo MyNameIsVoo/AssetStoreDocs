@@ -279,6 +279,7 @@ ___
 
 **1.1.0**
 - Requires Inventory System Enhanced 1.1.0 and C.O.R.E. 1.4.8 or newer. Protocol 14: every machine of a session must run this version.
+- `Third-Party Notices.txt` in the package root lists the networking libraries the adapters work with (Netcode for GameObjects, Fish-Net, Mirror) and their licenses; none of them is bundled.
 - Rate limit by cost: requests are charged tokens by what they make the server do; a connection that keeps sending what the server refuses is dropped unread. Violations now include out-of-order requests, server-only operations sent by a client and operations that throw on a client's data; `KickAfterViolations` defaults to 30.
 - Kicks, freezes, rate tokens and player groups follow the session, so a reconnect no longer escapes them.
 - Open inventories are capped per client (`network.TooManyViews`); a request that is too large is refused at once (`network.TooLarge`); a request the server does not settle is given up after `RequestTimeout` (`network.TimedOut`).
