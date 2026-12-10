@@ -13,7 +13,7 @@ ___
 
 ___
 
-![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.1-blue.svg?style=for-the-badge)
+![C#](https://img.shields.io/badge/c%23-%23239120.svg?style=for-the-badge&logo=csharp&logoColor=white) ![Unity](https://img.shields.io/badge/unity-%23000000.svg?style=for-the-badge&logo=unity&logoColor=white) ![Version](https://img.shields.io/badge/version-1.1.2-blue.svg?style=for-the-badge)
 
 ![Start Image](images/Screenshot_0.png)
 
@@ -101,7 +101,6 @@ Every window opens from **Tools › Inventory**. The windows are built on the [C
 
 ## Welcome
 
-![Start Image](images/Editor_Welcome.png)
 
 The front door: what the package is, the installed version, the changelog, and the [expansion packages](#expansion-packages) that plug into it.
 
@@ -257,6 +256,10 @@ If you find you are in accordance with these conditions, please get in touch on 
 # Updates
 
 ___
+
+**1.1.2**
+- Art: no cross anywhere. The medical items are lettered instead — MED on the bandage and the car first aid kit, MEDIC on the IFAK, MEDICINE on the medicine case — in their models and icons; the health stat shows a heart and the Meds filter tab a capsule.
+- New screenshots, store images and trailer.
 
 **1.1.1**
 - Art: the medical items (bandage, car first aid kit, IFAK, medicine case) carry a green first-aid cross instead of a red one, in their models and icons. New palette material `Pal_Green`.

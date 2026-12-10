@@ -129,7 +129,6 @@ The windows open from **Tools › Inventory** and are built on the [C.O.R.E.](ht
 
 Reads the config files — no Play Mode needed — and shows the economy the traders make together, in the base currency: what each item costs at the cheapest trader selling it, what it fetches at the trader paying most, and the **spread** between the two. Below zero a player makes money buying at one trader and selling to another.
 
-![Start Image](images/Editor_EconomyTraders.png)
 
 Two more pages: *Arbitrage* lists every way to make money from nothing — an offer that sells for less than some trader pays for it, a barter that gives more than it costs — red at loyalty level 1, yellow only at the traders' top levels; *Traders* shows each trader's terms at a glance: currency, offers for money and by barter, the share it pays, its levels. The window applies the runtime rules, but does not see price hooks of your code or rotated assortments.
 
